@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Direction : sobre, minimaliste. Noir pur, surfaces grises plates, une seule famille de caractères,
+  beaucoup d'espace. Le cyan est réservé aux liens, états actifs et focus. Les couleurs de gravité
+  (rouge / orange) ne servent qu'à signaler un risque.
+*/
+@theme {
+  --color-ink-950: #000000;
+  --color-ink-900: #0c0c0d;
+  --color-ink-850: #121214;
+  --color-ink-800: #161618;
+  --color-ink-700: #232326;
+  --color-ink-600: #2c2c2e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-mute: #86868b;
+  --color-soft: #a1a1a6;
+  --color-text: #f5f5f7;
+  --color-cyan: #64d2ff;
+  --color-cyan-soft: #8fdfff;
+  --color-volt: #a1a1a6;
+  --color-crit: #ff453a;
+  --color-warn: #ff9f0a;
+  --color-info: #8e8e93;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-rise: rise 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink-950);
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink-950);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17 px, en rem pour suivre la taille de texte choisie par l'utilisateur */
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Interlettrage selon la taille : serré sur les grands titres, neutre sur le corps, léger + sur le petit texte */
+h1 { letter-spacing: -0.028em; line-height: 1.06; }
+h2 { letter-spacing: -0.022em; line-height: 1.1; }
+h3 { letter-spacing: -0.012em; }
+.text-xs { letter-spacing: 0.01em; }
+
+/* Boutons : le libellé ne se sélectionne pas sur un appui long */
+button, .btn { -webkit-user-select: none; user-select: none; }
+
+@layer components {
+.card {
+  background: var(--color-ink-800);
+  border-radius: 1.25rem;
+}
+
+/* Surface cliquable : retour immédiat à l'appui, survol seulement à la souris */
+.card-hover {
+  transition: background-color 200ms ease, transform 160ms var(--ease-out);
+}
+.card-hover:active {
+  transform: scale(0.985);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    background: var(--color-ink-700);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease, transform 160ms var(--ease-out);
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-text);
+  color: #000;
+}
+.btn-ghost {
+  background: var(--color-ink-700);
+  color: var(--color-text);
+}
+.btn-danger {
+  background: rgb(255 69 58 / 0.12);
+  color: #ff6961;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:not(:disabled):hover { background: #fff; }
+  .btn-ghost:not(:disabled):hover { background: var(--color-ink-600); }
+  .btn-danger:not(:disabled):hover { background: rgb(255 69 58 / 0.2); }
+}
+
+.input {
+  width: 100%;
+  background: var(--color-ink-700);
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  padding: 0.7rem 0.95rem;
+  color: var(--color-text);
+  font-size: 1rem; /* 16 px minimum : évite le zoom automatique d'iOS au focus */
+  outline: none;
+  transition: border-color 200ms ease;
+}
+.input::placeholder {
+  color: var(--color-mute);
+}
+.input:focus {
+  border-color: var(--color-cyan);
+}
+
+/* Petite légende au-dessus d'un titre : discrète, en casse normale */
+.eyebrow {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-mute);
+}
+
+.diff-del {
+  background: rgb(255 69 58 / 0.16);
+  color: #ff9a92;
+  text-decoration: line-through;
+  text-decoration-color: rgb(255 69 58 / 0.55);
+  border-radius: 3px;
+}
+.diff-ins {
+  background: rgb(48 209 88 / 0.15);
+  color: #8ee6a4;
+  border-radius: 3px;
+}
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(100 210 255 / 0.3);
+}
+
+/* En-tête : matière translucide, le contenu défile dessous */
+.site-header {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .site-header { background: #000; box-shadow: 0 1px 0 rgb(255 255 255 / 0.4); }
+  .card { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

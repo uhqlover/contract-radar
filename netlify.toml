@@ -1,0 +1,28 @@
+# Déploiement Netlify : export statique Next.js (dossier out/), aucune fonction serveur.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  STATIC_EXPORT = "1"
+  NODE_VERSION = "22"
+
+# Pages sans extension : /comparer → comparer.html
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

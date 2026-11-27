@@ -1,0 +1,36 @@
+CONTRAT DE PRESTATION DE SERVICES EN LIGNE — CLOUDFACTURE
+(Document entièrement fictif, créé pour tester CONTRACT RADAR)
+Version en vigueur au 1er janvier 2025
+
+Article 1 – Objet
+Le présent contrat définit les conditions dans lesquelles la société fictive CloudFacture SAS met à disposition du Client son logiciel de facturation en ligne.
+
+Article 2 – Prix
+L'abonnement Pro est facturé 49 € HT par mois et par utilisateur. Aucun frais de mise en service n'est appliqué.
+
+Article 3 – Modalités de paiement
+Les factures sont payables à 30 jours à compter de leur date d'émission, par virement ou prélèvement.
+
+Article 4 – Durée du contrat
+Le contrat est conclu pour une durée de 12 mois à compter de la date de souscription. Il prend fin à son terme, sauf renouvellement exprès par le Client.
+
+Article 5 – Résiliation
+Chaque partie peut résilier le contrat avec un préavis de 1 mois, par simple courriel adressé au service client.
+
+Article 6 – Remboursement
+En cas de résiliation anticipée, les sommes versées au titre de la période non consommée sont remboursées au Client au prorata.
+
+Article 7 – Niveau de service
+CloudFacture garantit une disponibilité du service de 99,9 % par mois. En cas de manquement, le Client bénéficie d'un avoir de 10 % sur la facture du mois concerné.
+
+Article 8 – Responsabilité
+La responsabilité de CloudFacture est limitée au montant des sommes versées par le Client au cours des 12 derniers mois.
+
+Article 9 – Données
+Les données du Client sont hébergées exclusivement dans l'Union européenne. Elles ne sont jamais cédées à des tiers.
+
+Article 10 – Assistance
+Le support technique est joignable par courriel et par téléphone du lundi au vendredi, de 9 h à 18 h.
+
+Article 11 – Droit applicable
+Le contrat est soumis au droit français. Tout litige relève de la compétence des tribunaux de Paris.
